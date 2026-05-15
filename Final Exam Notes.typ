@@ -11,7 +11,7 @@
 
 
 #align(center)[
-  #text(size: 20pt, weight: "regular")[ECON101: Final Exam "Study Guide"]
+  #text(size: 20pt, weight: "regular")[ECON101: Final Exam Notes]
 ]
 
 #v(-0.5em)
