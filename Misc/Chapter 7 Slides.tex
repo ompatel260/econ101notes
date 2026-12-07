@@ -1,0 +1,877 @@
+% =====================================================================
+%  Chapter 7 -- Welfare Economics: Evaluating Market Efficiency and Market Failure
+%  Streamlined Beamer deck (built from: Lecture Slides,
+%  Economic Efficiency deck, Instructor's Resource Manual, Solutions Manual)
+%
+%  Compile with pdflatex (2 passes not required).  No external images:
+%  every graph is drawn in TikZ, so the deck is fully self-contained.
+%
+%  Handout version (no click-by-click reveals): change the first line to
+%     \documentclass[aspectratio=169,11pt,t,handout]{beamer}
+%  Speaker notes (instructor tips) are included via \note{...}; to see them
+%  on a second screen, uncomment the \setbeameroption line below.
+% =====================================================================
+\documentclass[aspectratio=169,11pt,t]{beamer}
+
+\usepackage{amsmath}
+\usepackage{booktabs,array,colortbl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+
+%\setbeameroption{show notes on second screen=right}
+
+% ---------- palette (semantic: blue = demand/MB, red = supply/MC) ----------
+\definecolor{ink}{HTML}{1F2A44}
+\definecolor{mute}{HTML}{6B7280}
+\definecolor{accent}{HTML}{0B6E6E}
+\definecolor{cdem}{HTML}{1D5FA8}
+\definecolor{cdem2}{HTML}{2E9CCA}
+\definecolor{csup}{HTML}{C2413B}
+\definecolor{csup2}{HTML}{D98E04}
+\definecolor{fcs}{HTML}{BFE0F5}    % consumer surplus fill
+\definecolor{fps}{HTML}{F7C6C2}    % producer surplus fill
+\definecolor{fes}{HTML}{C6E8CF}    % economic surplus fill
+\definecolor{fdwl}{HTML}{C9B6E8}   % deadweight loss fill
+\definecolor{cdwl}{HTML}{6B3FA0}
+\definecolor{amber}{HTML}{F2B134}
+\definecolor{good}{HTML}{1B7F4B}
+
+% ---------- beamer look (stock theme) ----------
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{block body}{size=\small}
+\setlength{\tabcolsep}{3pt}
+
+% plain block helper (colour argument kept for compatibility, ignored)
+\newcommand{\cblock}[3]{\begin{block}{#2}#3\end{block}}
+\newcommand{\correct}[1]{\textcolor<2->{good}{\textbf<2->{#1}}}
+\newcommand{\postag}{\textcolor{cdem}{\textbf{Positive}}}
+\newcommand{\normtag}{\textcolor{csup}{\textbf{Normative}}}
+
+% ---------- TikZ graph kit ----------
+\tikzset{
+  ax/.style={-{Stealth[length=1.8mm,width=1.4mm]},line width=0.7pt,color=ink},
+  dem/.style={line width=1.4pt,color=cdem},
+  sup/.style={line width=1.4pt,color=csup},
+  gd/.style={dashed,color=mute,line width=0.6pt},
+  sm/.style={font=\scriptsize,inner sep=2pt},
+}
+% standard market: D: P = 10 - Q, S: P = Q, equilibrium (5,5)
+\newcommand{\stdaxes}{%
+  \draw[ax] (0,0) -- (10.8,0) node[anchor=north east,sm]{Quantity};
+  \draw[ax] (0,0) -- (0,10.9) node[anchor=south west,sm]{Price};}
+\newcommand{\stdcurves}{%
+  \draw[dem] (0,10) -- (9.5,0.5) node[right,sm,text=cdem]{$D$ (MB)};
+  \draw[sup] (0,0) -- (9.5,9.5) node[right,sm,text=csup]{$S$ (MC)};}
+
+\title{Welfare Economics}
+\subtitle{Chapter 7: Evaluating Market Efficiency and Market Failure}
+\author{Om Patel}
+
+\begin{document}
+
+% =====================================================================
+\begin{frame}[plain]
+  \titlepage
+  \note{Suggested readings from the IRM: ``Most Netflix Users Would Pay a Lot More for Their Subscription'' (Yahoo Finance); ``Gulp. How'd We Get to the \$22 Cocktail?'' (Washington Post); ``Do You Regret Your Tattoo?'' (BBC).}
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \begin{enumerate}
+    \setlength{\itemsep}{1.1ex}
+    \item \textbf{Evaluating public policies}\\
+          {\small Positive vs.\ normative analysis; efficiency vs.\ equity}
+    \item \textbf{Measuring economic surplus}\\
+          {\small Consumer, producer, and economic surplus; gains from trade}
+    \item \textbf{Market efficiency}\\
+          {\small Who makes what? Who gets what? How much is bought and sold?}
+    \item \textbf{Market failure and deadweight loss}\\
+          {\small Five sources of failure; price controls, taxes, and government failure}
+    \item \textbf{Beyond economic efficiency}\\
+          {\small Distribution, ability to pay, and process}
+  \end{enumerate}
+\end{frame}
+
+% =====================================================================
+\section{1. Evaluating public policies}
+
+\begin{frame}{Positive vs.\ normative analysis}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \cblock{cdem}{Positive: true or false statements}{%
+        Describes, explains, or predicts.\\[0.8ex]
+        \emph{What will happen if we adopt this policy?}\\[0.8ex]
+        Objective: it can be checked against evidence.\\[0.8ex]
+        \textbf{Minimum wage:} forecast who gets a raise, by how much, the effect on
+        profits, and how many jobs are lost.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \cblock{csup}{Normative: what \emph{should} be}{%
+        Prescribes, and rests on value judgments.\\[0.8ex]
+        \emph{Which outcome is better? What should government do?}\\[0.8ex]
+        Answers differ because values differ.\\[0.8ex]
+        \textbf{Minimum wage:} should it be raised? Do the gains to some outweigh the
+        losses to others?}
+    \end{column}
+  \end{columns}
+  \vspace{1ex}
+  \centering\small Positive analysis supplies the facts; normative analysis uses them to decide what to do.
+\end{frame}
+
+\begin{frame}{Efficiency and equity: the size of the pie vs.\ how it is sliced}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \cblock{accent}{Efficiency: the size of the pie}{%
+        Economic surplus $=$ total benefits $-$ total costs.\\[0.8ex]
+        More surplus $\Rightarrow$ a more efficient outcome. The \textbf{efficient outcome}
+        has the \emph{largest possible} surplus.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \cblock{accent}{Equity: how the pie is sliced}{%
+        A \emph{fairer} distribution of economic benefits is more equitable.\\[0.8ex]
+        Efficiency ignores who gets the surplus; most policy debates are about both.}
+    \end{column}
+  \end{columns}
+  \vspace{0.8ex}
+  \begin{alertblock}{Efficient does not mean everyone wins}
+    \textbf{Uber:} the gains to drivers and riders outweigh the harm to taxi drivers, so surplus
+    rises, yet taxi drivers are still worse off. In principle winners could compensate losers
+    (a small tax on winners paid to those harmed), but this is rarely done in practice.
+  \end{alertblock}
+  \note{IRM tip: a policy makes one person \$100 richer and 50 people \$1 poorer: is it efficient? Then ask again if the winner is a tech billionaire and the 50 are working-class. Diminishing marginal value of money may complicate students' answers.}
+\end{frame}
+
+% =====================================================================
+\section{2. Measuring economic surplus}
+
+\begin{frame}{Consumer surplus}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \cblock{cdem}{Consumer surplus (CS)}{%
+        The economic surplus from \emph{buying} something.\\[0.4ex]
+        \centering $\text{CS} = \text{marginal benefit} - \text{price}$}
+      \vspace{0.6ex}
+      \begin{itemize}\small
+        \item MB $=$ your \emph{willingness to pay}.
+        \item Sweater: willing to pay \$40, price tag \$35 $\Rightarrow$ CS $=$ \$5.
+        \item Rational Rule for Buyers: buy until MB $=$ price, so you earn CS on every unit \emph{but the last}.
+        \item Market CS: area under demand, above price.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.44cm,y=0.68cm]
+        \fill[fcs] (0,1.29) -- (0,3.29) -- (10,1.29) -- cycle;
+        \draw[dem] (0,3.29) -- (12,0.89) node[right,sm,text=cdem]{$D$ (MB)};
+        \draw[gd] (0,1.29) -- (12,1.29);
+        \draw[gd] (10,0) -- (10,1.29);
+        \draw[ax] (0,0) -- (13.2,0);
+        \node[sm,anchor=north] at (6.6,-0.5) {Songs sold (millions)};
+        \draw[ax] (0,0) -- (0,3.8) node[anchor=south west,sm]{Price};
+        \node[left,sm] at (0,3.29) {\$3.29};
+        \node[left,sm] at (0,1.29) {\$1.29};
+        \node[below,sm,inner sep=1pt] at (10,0) {10};
+        \node[below,sm,inner sep=1pt] at (5,0) {5};
+        \draw[gd] (5,0) -- (5,2.29);
+        \fill[cdem] (5,2.29) circle (1.6pt);
+        \node[above right,sm,text=cdem] at (5,2.29) {median buyer: \$2.29};
+        \node[sm,text=ink] at (3.1,1.75) {CS};
+      \end{tikzpicture}
+      \vspace{0.3ex}
+
+      \vspace{0.6ex}
+      {\small Example, Rihanna's ``Work'': 10M copies sold at \$1.29, demand starts at \$3.29.\\
+      CS $=\tfrac12\times 10\text{M}\times\$2.00=\$10$M\par}
+    \end{column}
+  \end{columns}
+  \note{Remind students that ``willing to pay'' is not ``want to pay.'' IRM warm-up: would your Netflix subscription still be worth it at \$1 more a month? Most say yes, which is CS. Other CS examples: water, antibiotics, childhood vaccines (tiny price, huge benefit).}
+\end{frame}
+
+\begin{frame}{Producer surplus}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \cblock{csup}{Producer surplus (PS)}{%
+        The economic surplus from \emph{selling} something.\\[0.4ex]
+        \centering $\text{PS} = \text{price} - \text{marginal cost}$}
+      \vspace{0.6ex}
+      \begin{itemize}\small
+        \item MC $=$ the lowest price you would accept for one more unit.
+        \item Tutoring: you need \$25 for another hour, the student pays \$35 $\Rightarrow$ PS $=$ \$10.
+        \item Rational Rule for Sellers: sell until MC $=$ price; you earn PS on every unit \emph{but the last}.
+        \item Market PS: area above supply, below price.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{alertblock}{Think it through}
+        Is producer surplus the same as profit?
+        \uncover<2->{\par\vspace{0.8ex}
+        \textbf{Not quite.} PS $=$ revenue $-$ variable (marginal) costs. Profit also subtracts
+        \emph{fixed} costs. They match only when fixed costs are zero.}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \note{IRM: the Washington Post \$22 cocktail article separates marginal cost from producer surplus nicely.}
+\end{frame}
+
+\begin{frame}{Voluntary exchange: both sides gain}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      {\small Socks sell for \$1.00 a pair. Buyer's MB: \$3, \$2, \$1. Seller's MC: \$0.25, \$0.75, \$1.\par}
+      \vspace{0.8ex}
+      \renewcommand{\arraystretch}{1.25}
+      \centering\small
+      \setlength{\tabcolsep}{5pt}
+      \begin{tabular}{@{}c r r r r r@{}}
+        \toprule
+        Pair & MB & MC & CS & PS & ES\\
+        \midrule
+        1 & \$3.00 & \$0.25 & \$2.00 & \$0.75 & \$2.75\\
+        2 & \$2.00 & \$0.75 & \$1.00 & \$0.25 & \$1.25\\
+        3 & \$1.00 & \$1.00 & \$0.00 & \$0.00 & \$0.00\\
+        \midrule
+        Total & & & \$3.00 & \$1.00 & \$4.00\\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.8ex}
+
+      \raggedright\scriptsize CS $=$ MB $-$ price \;\; PS $=$ price $-$ MC \;\; ES $=$ CS $+$ PS
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \cblock{accent}{Economic surplus (ES)}{%
+        $\text{ES}=\text{CS}+\text{PS}=(\text{MB}-P)+(P-\text{MC})=\text{MB}-\text{MC}$\\[0.6ex]
+        The price cancels out: it decides who gets the surplus, not how big it is.}
+      \vspace{0.4ex}
+      \begin{itemize}\small
+        \item Trade is \textbf{win-win}, not zero-sum: neither side is worse off.
+        \item Gains need not be shared equally.
+        \item Markets run on competition \emph{and} cooperation.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{IRM activity: have students bring 3--5 low-value items and trade for five minutes. Afterward ask who is happier than before, which items were ``hot,'' and why some trades did not happen.}
+\end{frame}
+
+\begin{frame}{Economic surplus in a market: Levi's jeans}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.0178cm,y=0.034cm]
+        \fill[fcs] (0,120) -- (200,50) -- (0,50) -- cycle;
+        \fill[fps] (0,50) -- (200,50) -- (0,10) -- cycle;
+        \draw[dem] (0,120) -- (290,18.5) node[right,sm,text=cdem]{$D$ (MB)};
+        \draw[sup] (0,10) -- (290,68) node[right,sm,text=csup]{$S$ (MC)};
+        \draw[gd] (0,50) -- (250,50) node[right,sm,text=mute]{Price};
+        \draw[gd] (200,0) -- (200,50);
+        \draw[ax] (0,0) -- (330,0) node[anchor=north east,sm]{Pairs of jeans};
+        \draw[ax] (0,0) -- (0,138) node[anchor=south west,sm]{Price};
+        \node[left,sm] at (0,120) {\$120};
+        \node[left,sm] at (0,50) {\$50};
+        \node[left,sm] at (0,10) {\$10};
+        \node[below,sm] at (200,0) {200};
+        \node[below,sm] at (100,0) {100};
+        \draw[<->,line width=0.8pt,color=ink] (100,30) -- (100,85);
+        \fill[cdem] (100,85) circle (1.5pt); \fill[csup] (100,30) circle (1.5pt);
+        \node[above right,sm,text=cdem,inner sep=1pt] at (100,85) {MB \$85};
+        \node[below right,sm,text=csup,inner sep=1pt] at (100,30) {MC \$30};
+        \node[sm,text=ink] at (50,84) {CS};
+        \node[sm,text=ink] at (50,37) {PS};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \cblock{ink}{Add up the triangles}{%
+        $\text{CS}=\tfrac12\times200\times(\$120-\$50)=\$7{,}000$\\[0.5ex]
+        $\text{PS}=\tfrac12\times200\times(\$50-\$10)=\$4{,}000$\\[0.5ex]
+        $\text{ES}=\text{CS}+\text{PS}=\$11{,}000$}
+      \vspace{0.3ex}
+
+      {\small \textbf{One unit (the 100th pair):} MB \$85, price \$50, MC \$30.
+      CS \$35 $+$ PS \$20 $=$ ES \$55 $=$ MB $-$ MC.\par}
+      \vspace{0.6ex}
+      {\small ES is the area between demand and supply, out to the quantity traded.\par}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Think it through: what does the efficient outcome maximize?}
+  \begin{enumerate}[A.]
+    \setlength{\itemsep}{1ex}
+    \item Producer profit
+    \item Consumer surplus
+    \item Producer surplus
+    \item \correct{Economic surplus}
+  \end{enumerate}
+  \vspace{1ex}
+  \uncover<2->{%
+  \begin{exampleblock}{Answer: D}
+    Efficiency maximizes the \emph{total} pie. That can leave consumers or producers with a small
+    (or even zero) surplus.
+  \end{exampleblock}}
+\end{frame}
+
+% =====================================================================
+\section{3. Market efficiency}
+
+\begin{frame}{Markets answer three questions efficiently}
+  \centering\small An \textbf{efficient outcome} yields the largest possible economic surplus.\par
+  \vspace{1.2ex}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \cblock{cdem}{1. Who makes what?}{%
+        \textbf{Efficient production}\\
+        Produce a given quantity at the lowest possible cost: each unit comes from the
+        producer with the lowest marginal cost.}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \cblock{csup}{2. Who gets what?}{%
+        \textbf{Efficient allocation}\\
+        Each good goes to the buyer who gets the highest marginal benefit from it.}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \cblock{good}{3. How much?}{%
+        \textbf{Efficient quantity}\\
+        The quantity with the largest surplus: produce until MB $=$ MC, the supply-equals-demand quantity.}
+    \end{column}
+  \end{columns}
+  \vspace{1.2ex}
+  \centering\small Competitive markets deliver all three, even though nobody in the market is trying to.
+\end{frame}
+
+\begin{frame}{1. Who makes what? Efficient production}
+  \begin{columns}[T]
+    \begin{column}{0.57\textwidth}
+      {\small Tomato price is \$2/lb. Two growers must supply 10 million lb in total.\par}
+      \vspace{0.6ex}
+      \renewcommand{\arraystretch}{1.35}
+      \small
+      \begin{tabular}{@{}l c c >{\raggedright\arraybackslash}p{3.5cm}@{}}
+        \toprule
+        & \textcolor{csup}{Harris} & \textcolor{csup2}{Big Red} & Verdict\\
+        \midrule
+        \textbf{A} (market) & 3 & 7 & \textcolor{good}{\textbf{Efficient}}\\
+        \textbf{B} & 4 & 6 & Harris's extra lb cost \emph{more} than \$2; Big Red's forgone lb cost \emph{less}\\
+        \textbf{C} & 2 & 8 & Big Red's extra lb cost \emph{more} than \$2; Harris's forgone lb cost \emph{less}\\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.6ex}
+
+      {\small Each firm expands until MC $=$ price, so marginal costs are equal and no reshuffle can cut total cost.\par}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.44cm,y=0.95cm]
+        \draw[sup] (0,0.5) -- (5.4,3.2) node[right,sm,text=csup]{Harris};
+        \draw[line width=1.4pt,color=csup2] (0,0.6) -- (10,2.6) node[right,sm,text=csup2]{Big Red};
+        \draw[gd] (0,2) -- (10.2,2);
+        \draw[gd] (3,0) -- (3,2); \draw[gd] (7,0) -- (7,2);
+        \fill[csup] (3,2) circle (1.6pt); \fill[csup2] (7,2) circle (1.6pt);
+        \draw[ax] (0,0) -- (11.6,0) node[anchor=north east,sm]{Million lb};
+        \draw[ax] (0,0) -- (0,3.7) node[anchor=south west,sm]{MC (\$/lb)};
+        \node[left,sm] at (0,2) {\$2};
+        \node[below,sm] at (3,0) {3};
+        \node[below,sm] at (7,0) {7};
+        \node[right,sm,text=mute,inner sep=1pt] at (10.2,2) {price};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \note{IRM: each producer pursues its own profit, yet together they split output so that industry output is made at the lowest cost. Efficient production does \emph{not} mean one firm should make everything (Solutions Manual, problem 9).}
+\end{frame}
+
+\begin{frame}{2. Who gets what? Efficient allocation}
+  \begin{columns}[T]
+    \begin{column}{0.57\textwidth}
+      {\small Price is \$2/lb. Two buyers share 10 lb of tomatoes.\par}
+      \vspace{0.6ex}
+      \renewcommand{\arraystretch}{1.35}
+      \small
+      \begin{tabular}{@{}l c c >{\raggedright\arraybackslash}p{3.5cm}@{}}
+        \toprule
+        & \textcolor{cdem}{Gabrielle} & \textcolor{cdem2}{Peter} & Verdict\\
+        \midrule
+        \textbf{A} (market) & 3 & 7 & \textcolor{good}{\textbf{Efficient}}\\
+        \textbf{B} & 4 & 6 & Gabrielle's extra lb is worth \emph{less} than \$2; Peter's forgone lb \emph{more}\\
+        \textbf{C} & 2 & 8 & Peter's extra lb is worth \emph{less} than \$2; Gabrielle's forgone lb \emph{more}\\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.6ex}
+
+      {\small Each buyer buys until MB $=$ price, so each pound ends up with someone who values it most.\par}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.44cm,y=0.95cm]
+        \draw[dem] (0,3.5) -- (5.6,0.7) node[right,sm,text=cdem,inner sep=2pt]{Gabrielle};
+        \draw[line width=1.4pt,color=cdem2] (0,3.4) -- (10,1.4) node[right,sm,text=cdem2]{Peter};
+        \draw[gd] (0,2) -- (10.2,2);
+        \draw[gd] (3,0) -- (3,2); \draw[gd] (7,0) -- (7,2);
+        \fill[cdem] (3,2) circle (1.6pt); \fill[cdem2] (7,2) circle (1.6pt);
+        \draw[ax] (0,0) -- (11.6,0) node[anchor=north east,sm]{Pounds};
+        \draw[ax] (0,0) -- (0,3.9) node[anchor=south west,sm]{MB (\$/lb)};
+        \node[left,sm] at (0,2) {\$2};
+        \node[below,sm] at (3,0) {3};
+        \node[below,sm] at (7,0) {7};
+        \node[right,sm,text=mute,inner sep=1pt] at (10.2,2) {price};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{3. How much? Efficient quantity}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \cblock{good}{Rational Rule for Markets}{%
+        Produce more of a good if its MB is greater than (or equal to) its MC.\\[0.4ex]
+        \centering Efficient quantity: \textbf{MB $=$ MC}}
+      \vspace{0.6ex}
+      \begin{itemize}\small
+        \item Below $Q^*$: MB $>$ MC, so more output raises surplus. Above $Q^*$: MC $>$ MB, so less output does.
+        \item The supply-equals-demand quantity maximizes surplus, as if guided by an \emph{invisible hand}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.5cm,y=0.33cm]
+        \fill[fes] (0,0) -- (0,10) -- (5,5) -- cycle;
+        \stdcurves \stdaxes
+        \draw[gd] (5,0) -- (5,5);
+        \node[below,sm] at (5,0) {$Q^*$};
+        \draw[<->,line width=0.9pt,color=good] (1.6,1.7) -- (1.6,8.3);
+        \node[anchor=west,sm,text=good,align=center,inner sep=1pt] at (1.75,5) {MB\\$>$\\MC};
+        \draw[<->,line width=0.9pt,color=csup] (8.4,1.7) -- (8.4,8.3);
+        \node[anchor=east,sm,text=csup,align=center,inner sep=1pt] at (8.25,5) {MC\\$>$\\MB};
+        \draw[-{Stealth},line width=1pt,color=good] (0.8,-2.6) -- (4.6,-2.6);
+        \node[sm,text=good,anchor=north] at (2.7,-2.6) {produce more};
+        \draw[-{Stealth},line width=1pt,color=csup] (9.6,-2.6) -- (5.4,-2.6);
+        \node[sm,text=csup,anchor=north] at (7.5,-2.6) {produce less};
+        \node[sm,text=ink,inner sep=0pt] at (0.8,6.6) {ES};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \note{Adam Smith: it is as if all economic activity is guided by an invisible hand. IRM: the market achieves an efficient outcome even though no participant is trying to.}
+\end{frame}
+
+% =====================================================================
+\section{4. Market failure and deadweight loss}
+
+\begin{frame}{Market failure: five sources}
+  \small
+  \textbf{Market failure:} supply and demand lead to an inefficient outcome.\par
+  \vspace{0.8ex}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{4.0cm}@{}}
+    \toprule
+    Source & What goes wrong & Typical result\\
+    \midrule
+    \textbf{Market power} {(Ch.\,14)} & Few sellers, little competitive pressure, higher prices & Underproduction\\
+    \textbf{Externalities} {(Ch.\,10)} & Side effects on others are ignored & Negative: overproduction. Positive: underproduction\\
+    \textbf{Information problems} {(Ch.\,19)} & Private information undermines trust (used cars) & Underproduction\\
+    \textbf{Irrationality} {(Ch.\,20)} & Buyers or sellers break the Rational Rules & Inefficient allocation and production\\
+    \textbf{Government regulation} & Taxes, price ceilings and floors, quotas distort quantities & Lower quantities; may fix or create failure\\
+    \bottomrule
+  \end{tabular}
+  \note{IRM tip for market power: ask students which operating system is on their laptop (Windows, macOS, other) to show how concentrated the market is. For information problems, nonprofits in childcare, healthcare and education can be seen as a response to asymmetric information. Positive externalities (a neighbor's garden, flu shots) lead to underproduction.}
+\end{frame}
+
+\begin{frame}{Deadweight loss: the cost of market failure}
+  \centering
+  \begin{tabular}{@{}c@{}}
+    \small\textbf{Deadweight loss (DWL)} $=$ ES at the efficient quantity $-$ actual ES
+  \end{tabular}\par
+  \vspace{0.8ex}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      {\small\textbf{Underproduction}}\par\vspace{0.3ex}
+      \begin{tikzpicture}[x=0.52cm,y=0.31cm]
+        \fill[fes] (0,0) -- (0,10) -- (3,7) -- (3,3) -- cycle;
+        \fill[fdwl] (3,7) -- (3,3) -- (5,5) -- cycle;
+        \stdcurves \stdaxes
+        \draw[gd] (3,0) -- (3,7); \draw[gd] (5,0) -- (5,5);
+        \node[below,sm] at (3,0) {$Q_\text{actual}$};
+        \node[below,sm] at (5.4,0) {$Q^*$};
+        \node[sm,align=center,text=ink] at (1.3,5) {actual\\ES};
+        \draw[-{Stealth},color=cdwl,line width=0.8pt] (6.3,5) -- (4.2,5);
+        \node[sm,text=cdwl,anchor=west] at (6.2,5.0) {DWL};
+      \end{tikzpicture}\par
+      {\scriptsize Units with MB $>$ MC never get made.\par}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      {\small\textbf{Overproduction}}\par\vspace{0.3ex}
+      \begin{tikzpicture}[x=0.52cm,y=0.31cm]
+        \fill[fes] (0,0) -- (0,10) -- (5,5) -- cycle;
+        \fill[fdwl] (5,5) -- (7,7) -- (7,3) -- cycle;
+        \stdcurves \stdaxes
+        \draw[gd] (5,0) -- (5,5); \draw[gd] (7,0) -- (7,7);
+        \node[below,sm] at (4.6,0) {$Q^*$};
+        \node[below,sm] at (7.3,0) {$Q_\text{actual}$};
+        \node[sm,align=center,text=ink] at (1.8,5) {ES at\\ $Q^*$};
+        \draw[-{Stealth},color=cdwl,line width=0.8pt] (8.6,5) -- (6.4,5);
+        \node[sm,text=cdwl,anchor=west] at (8.5,5.0) {DWL};
+      \end{tikzpicture}\par
+      {\scriptsize Extra units cost more than they are worth.\par}
+    \end{column}
+  \end{columns}
+  \vspace{0.6ex}
+  \centering\footnotesize DWL is an arrowhead pointing at $Q^*$. It depends on quantities, not on the price.
+\end{frame}
+
+\begin{frame}{Market failure vs.\ government failure}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \cblock{good}{Market failure: a role for government}{%
+        A well-designed policy can limit or correct a failure and shrink the DWL.\\[0.8ex]
+        \textbf{Examples:} taxing smoking; subsidizing flu (and COVID) shots.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \cblock{csup}{Government failure: a limit on that role}{%
+        Policies that lead to \emph{worse} outcomes.\\[0.8ex]
+        Politicians chase re-election and donations and favor the politically organized;
+        large bureaucracies can provide services inefficiently.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Think it through: price controls}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{A nonbinding price ceiling will\ldots}
+        \begin{enumerate}[A.]
+          \item increase the market price
+          \item decrease the market price
+          \item \correct{not affect the market price}
+        \end{enumerate}
+        \uncover<2->{\small A ceiling set above the equilibrium price never bites.}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{A binding price floor will\ldots}
+        \begin{enumerate}[A.]
+          \item \textcolor<3->{good}{\textbf<3->{increase the market price}}
+          \item decrease the market price
+          \item not affect the market price
+        \end{enumerate}
+        \uncover<3->{\small A floor set above the equilibrium price pushes the price up.}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Binding price controls create deadweight loss}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      {\small\textbf{Binding price ceiling}}\par\vspace{0.3ex}
+      \begin{tikzpicture}[x=0.52cm,y=0.31cm]
+        \fill[fdwl] (3,3) -- (3,7) -- (5,5) -- cycle;
+        \stdcurves \stdaxes
+        \draw[line width=1.1pt,color=ink] (0,3) -- (8,3);
+        \node[left,sm] at (0,3) {$P_c$};
+        \draw[gd] (3,0) -- (3,3); \draw[gd] (7,0) -- (7,3); \draw[gd] (3,3) -- (3,7);
+        \node[below,sm] at (3,0) {$Q_s$};
+        \node[below,sm] at (7,0) {$Q_d$};
+        \draw[<->,color=ink] (3,1.7) -- (7,1.7);
+        \node[sm,anchor=north,text=ink] at (5,1.7) {shortage};
+        \draw[-{Stealth},color=cdwl,line width=0.8pt] (7.1,6.2) -- (4.4,5.3);
+        \node[sm,text=cdwl,anchor=west] at (7.0,6.4) {DWL};
+      \end{tikzpicture}\par
+      {\scriptsize Trades fall to $Q_s$ although MB $>$ MC out to $Q^*$.\par}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      {\small\textbf{Binding price floor}}\par\vspace{0.3ex}
+      \begin{tikzpicture}[x=0.52cm,y=0.31cm]
+        \fill[fdwl] (3,3) -- (3,7) -- (5,5) -- cycle;
+        \stdcurves \stdaxes
+        \draw[line width=1.1pt,color=ink] (0,7) -- (8,7);
+        \node[left,sm] at (0,7) {$P_f$};
+        \draw[gd] (3,0) -- (3,7); \draw[gd] (7,0) -- (7,7);
+        \node[below,sm] at (3,0) {$Q_d$};
+        \node[below,sm] at (7,0) {$Q_s$};
+        \draw[<->,color=ink] (3,8.3) -- (7,8.3);
+        \node[sm,anchor=south,text=ink] at (5,8.3) {surplus};
+        \draw[-{Stealth},color=cdwl,line width=0.8pt] (7.1,3.8) -- (4.4,4.7);
+        \node[sm,text=cdwl,anchor=west] at (7.0,3.6) {DWL};
+      \end{tikzpicture}\par
+      {\scriptsize Trades fall to $Q_d$: unsold output, lost gains from trade.\par}
+    \end{column}
+  \end{columns}
+  \vspace{0.6ex}
+  \centering\footnotesize In both cases the quantity traded is the smaller of quantity supplied and demanded.
+\end{frame}
+
+\begin{frame}{Government failure: taxes}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.52cm,y=0.36cm]
+        \fill[gray!25] (0,4) rectangle (4,6);
+        \fill[fdwl] (4,4) -- (4,6) -- (5,5) -- cycle;
+        \stdcurves \stdaxes
+        \draw[gd] (4,0) -- (4,6); \draw[gd] (0,6) -- (4,6); \draw[gd] (0,4) -- (4,4);
+        \draw[gd] (0,5) -- (5,5) -- (5,0);
+        \node[left,sm] at (0,6) {$P_b$};
+        \node[left,sm] at (0,5) {$P^*$};
+        \node[left,sm] at (0,4) {$P_s$};
+        \node[below,sm] at (3.6,0) {$Q_t$};
+        \node[below,sm] at (5.6,0) {$Q^*$};
+        \node[sm,align=center,text=ink] at (2,5.0) {tax\\revenue};
+        \draw[-{Stealth},color=cdwl,line width=0.8pt] (7.3,5) -- (5.0,5);
+        \node[sm,text=cdwl,anchor=west] at (7.2,5.0) {DWL};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \begin{itemize}\small
+        \item Buyers pay $P_b$, sellers keep $P_s$; the gap is the tax.
+        \item Trades between $Q_t$ and $Q^*$ (MB $>$ MC) stop: that is the DWL.
+        \item Tax revenue is a transfer, not a loss.
+      \end{itemize}
+      \vspace{0.4ex}
+      \begin{alertblock}{Think it through}
+        Who bears the larger share of a tax, consumers or producers? Why?
+        \uncover<2->{\par\vspace{0.4ex}\small
+        \textbf{The less price-sensitive (less elastic) side.} Here the slopes are equal, so the burden splits evenly.}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{5. Beyond economic efficiency}
+
+\begin{frame}{Three critiques of economic efficiency}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \cblock{accent}{1. Distribution matters}{%
+        Efficiency picks the biggest pie, whoever eats it. We also need to ask who gets what and
+        whether that is fair: the \emph{distributional consequences}.}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \cblock{accent}{2. Ability to pay}{%
+        Willingness to pay reflects desire \emph{and} income. A billionaire's willingness to pay beats
+        yours for many goods; should she always get the good instead of you?}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \cblock{accent}{3. Means, not just ends}{%
+        Efficiency judges outcomes, not process. Was the pie sliced democratically? Do the people who
+        baked it deserve a bigger slice? Equality of \emph{opportunity} vs.\ \emph{outcome}.}
+    \end{column}
+  \end{columns}
+  \vspace{1.4ex}
+  \centering\small Don't ignore efficiency; use it carefully, knowing exactly what it measures.
+  \note{IRM discussion for critique 2: is the benefit of a life-saving drug different for high- and low-income people? What if we relied only on willingness to pay? How does that compare for housing, higher education, food, or clothing? Which goods are best provided through markets?}
+\end{frame}
+
+\begin{frame}{Who should get the ticket? Willingness vs.\ ability to pay}
+  \small
+  One \textit{Hamilton} ticket is left, priced at \$700.\par
+  \vspace{1ex}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{@{}l p{6.0cm} r r@{}}
+    \toprule
+    & Situation & WTP & Surplus\\
+    \midrule
+    \textbf{Sean} & Community-college student; saved his waiter tips for months & \$705 & \$5\\
+    \textbf{Anca} & Has seen the show five times; wants to go again before a month in Europe & \$1,250 & \$550\\
+    \bottomrule
+  \end{tabular}
+  \vspace{1.2ex}
+
+  \uncover<2->{%
+  \begin{alertblock}{Which sale is more efficient?}
+    Anca's: it creates more surplus. But Sean may value the ticket \emph{more relative to his means};
+    willingness to pay bundles desire with the ability to pay. Efficient is not the same as fair.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Chapter 7 at a glance}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \cblock{ink}{Four formulas}{%
+        $\text{CS}=\text{MB}-\text{price}$\\[0.5ex]
+        $\text{PS}=\text{price}-\text{MC}$\\[0.5ex]
+        $\text{ES}=\text{CS}+\text{PS}=\text{MB}-\text{MC}$\\[0.5ex]
+        $\text{DWL}=\text{ES}_{\text{efficient}}-\text{ES}_{\text{actual}}$}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}\small
+        \setlength{\itemsep}{0.7ex}
+        \item \textbf{Positive} describes; \textbf{normative} prescribes.
+        \item Efficient outcome $=$ largest ES; equity is about fairness of the split.
+        \item Markets give efficient production, allocation, and quantity (MB $=$ MC).
+        \item Five sources of market failure; DWL measures the cost.
+        \item Governments can fix failures or cause their own.
+        \item Efficiency isn't everything: distribution, ability to pay, process.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Appendix: worked problems}
+
+\begin{frame}{Key terms}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.4ex}
+        \item consumer surplus
+        \item producer surplus
+        \item economic surplus
+        \item deadweight loss
+        \item distributional consequences
+        \item economic efficiency
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.4ex}
+        \item efficient allocation
+        \item efficient outcome
+        \item efficient production
+        \item efficient quantity
+        \item equity
+        \item voluntary exchange
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.4ex}
+        \item government failure
+        \item market failure
+        \item normative analysis
+        \item positive analysis
+        \item Rational Rule for Markets
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Worked problem: hiring movers}
+  \small
+  Movers cost \$250 per hour. Your marginal benefit per hour is below.\par
+  \vspace{0.8ex}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{@{}c r r@{}}
+        \toprule
+        Hour & MB & MB $-$ \$250\\
+        \midrule
+        1 & \$850 & \$600\\
+        2 & \$620 & \$370\\
+        3 & \$500 & \$250\\
+        4 & \$250 & \$0\\
+        5 & \$150 & stop\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \cblock{cdem}{(a) Hourly rate}{%
+        Hire while MB $\ge$ \$250: \textbf{4 hours}.\\
+        CS $=\$600+\$370+\$250+\$0=\$1{,}220$}
+      \uncover<2->{%
+      \cblock{csup}{(b) Flat \$1,500 for a full day}{%
+        The marginal price drops to \$0, so you use all 7 hours: total MB \$2,470.\\
+        CS $=\$2{,}470-\$1{,}500=\$970$, below \$1,220 under hourly pricing.}}
+    \end{column}
+  \end{columns}
+  % CHECK vs. Solutions Manual (Problem 6): the manual prints (a) = $470 (arithmetic slip; the terms it lists sum to $1,220)
+  % and (b) = $1,470 (that figure uses a $1,000 flat fee, but the problem states $1,500). Values above follow the problem as stated.
+\end{frame}
+
+\begin{frame}{Worked problems: areas of triangles}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \cblock{cdem}{Consumer surplus: gasoline}{%
+        Demand starts at \$6.00.\\[0.4ex]
+        At \$3.50, $Q=200$M gal:\\
+        \hspace*{1em}CS $=\tfrac12\times200\text{M}\times(\$6.00-\$3.50)=\$250\text{M}$\\[0.4ex]
+        At \$2.50, $Q=280$M gal:\\
+        \hspace*{1em}CS $=\tfrac12\times280\text{M}\times(\$6.00-\$2.50)=\$490\text{M}$}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \cblock{csup}{Producer surplus: airfare}{%
+        Supply passes through the origin.\\[0.4ex]
+        Last year, \$400 and 800M tickets:\\
+        \hspace*{1em}PS $=\tfrac12\times\$400\times800\text{M}=\$160$B\\[0.4ex]
+        This year, \$350 and 700M tickets:\\
+        \hspace*{1em}PS $=\tfrac12\times\$350\times700\text{M}=\$122.5$B\\[0.4ex]
+        PS fell by \$37.5B.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Worked problem: consumer surplus for three shoppers}
+  \small
+  Jeans cost \$32 a pair. Highlighted cells are purchased (MB $\ge$ price).\par
+  \vspace{0.6ex}
+  \renewcommand{\arraystretch}{1.25}
+  \centering
+  \begin{tabular}{@{}c r r r@{}}
+    \toprule
+    Pair & Fei & Morgan & Lakesha\\
+    \midrule
+    1 & \cellcolor{fcs}\$85 & \cellcolor{fcs}\$40 & \cellcolor{fcs}\$90\\
+    2 & \cellcolor{fcs}\$60 & \cellcolor{fcs}\$32 & \cellcolor{fcs}\$75\\
+    3 & \cellcolor{fcs}\$32 & \$24 & \cellcolor{fcs}\$55\\
+    4 & \$20 & \$16 & \cellcolor{fcs}\$32\\
+    5 & \$15 & \$8 & \$25\\
+    \midrule
+    Pairs bought & 3 & 2 & 4\\
+    \uncover<2->{CS} & \uncover<2->{\$81} & \uncover<2->{\$8} & \uncover<2->{\$124}\\
+    \bottomrule
+  \end{tabular}\par
+  \vspace{0.8ex}
+  \uncover<2->{Collective CS $=\$81+\$8+\$124=\$213$. Everyone's last pair has MB $=$ price, so it adds no CS.}
+\end{frame}
+
+\begin{frame}{Worked problem: deadweight loss in child care}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \small
+      Demand: $P=20-0.5Q$. Supply: $P=10+0.5Q$ ($Q$ in million hours, $P$ in \$/hour).
+      Equilibrium: 10M hours at \$15.\par
+      \vspace{1ex}
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{@{}l r r r@{}}
+        \toprule
+        Hours (M) & 8 & 10 & 12\\
+        \midrule
+        Total ES & \$48M & \$50M & \$48M\\
+        DWL & \$2M & \$0 & \$2M\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \cblock{cdwl}{Why surplus is lower}{%
+        \textbf{At 8M:} between 8M and 10M, MB $>$ MC, so valuable hours go unprovided.\\[0.6ex]
+        \textbf{At 12M:} between 10M and 12M, MC $>$ MB, so extra hours cost more than they are worth.\\[0.6ex]
+        The efficient quantity is 10M hours.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Worked problem: the deadweight loss of gift giving}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \small
+      Waldfogel's study: recipients value gifts at about \textbf{90\%} of what the giver paid.\par
+      \vspace{1ex}
+      \begin{itemize}
+        \item Average holiday gift spending (2017): \$906.
+        \item Value lost per person: $10\% \times \$906 = \$90.60$.
+        \item $250$M adults $\times\$90.60=\mathbf{\$22.65}$ \textbf{billion}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{alertblock}{Why is this a DWL?}
+        The giver spends resources worth \$906, the recipient values the gift at only \$815.40. The
+        difference is surplus that no one gets.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  % CHECK vs. Solutions Manual (Problem 16a): manual prints $90.06; 10% of $906 is $90.60 (the $22.65B total in part b is consistent with $90.60).
+\end{frame}
+
+\end{document}
